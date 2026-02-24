@@ -5,8 +5,26 @@ const menu = [
   { label: "Profile", icon: "bi-person-circle", to: "/publisher/profile" },
   { label: "Events", icon: "bi-calendar-event", to: "/publisher/events" },
   { label: "Jobs", icon: "bi-briefcase", to: "/publisher/jobs" },
-  { label: "Startup Funding Calls", icon: "bi-cash-stack", to: "/publisher/funding-calls" },
-  { label: "Investor Programs", icon: "bi-graph-up", to: "/publisher/investor-programs" },
+  {
+    label: "Startup Funding Calls",
+    icon: "bi-cash-stack",
+    to: "/publisher/funding-calls",
+  },
+  {
+    label: "Innovation Products",
+    icon: "bi-lightbulb",
+    to: "/publisher/innovation-products",
+  },
+  {
+    label: "Service Listings",
+    icon: "bi-gear",
+    to: "/publisher/service-listings",
+  },
+  {
+    label: "Investor Programs",
+    icon: "bi-graph-up",
+    to: "/publisher/investor-programs",
+  },
   { label: "Competitions", icon: "bi-trophy", to: "/publisher/competitions" },
   { label: "Workshops", icon: "bi-easel", to: "/publisher/workshops" },
 ];
@@ -24,10 +42,14 @@ export default function PublisherSidebar({ collapsed }) {
           <NavLink
             key={item.to}
             to={item.to}
-            className={({ isActive }) => `ventic-nav ${isActive ? "active" : ""}`}
+            className={({ isActive }) =>
+              `ventic-nav ${isActive ? "active" : ""}`
+            }
           >
             <i className={`bi ${item.icon} ventic-nav__icon`} />
-            {!collapsed && <span className="ventic-nav__text">{item.label}</span>}
+            {!collapsed && (
+              <span className="ventic-nav__text">{item.label}</span>
+            )}
           </NavLink>
         ))}
       </div>

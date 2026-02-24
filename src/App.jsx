@@ -26,6 +26,12 @@ import InvestorPrograms from "./pages/publisher/InvestorPrograms";
 import Competitions from "./pages/publisher/Competitions";
 import Workshops from "./pages/publisher/Workshops";
 import Profile from "./pages/publisher/Profile";
+import InnovationProducts from "./pages/publisher/InnovationProducts";
+import AddInnovationProduct from "./pages/publisher/AddInnovationProduct";
+import EditInnovationProduct from "./pages/publisher/EditInnovationProduct";
+import ServiceListings from "./pages/publisher/ServiceListings";
+import AddServiceListing from "./pages/publisher/AddServiceListing";
+import EditServiceListing from "./pages/publisher/EditServiceListing";
 
 // User + Admin
 import UserDashboard from "./pages/UserDashboard";
@@ -43,13 +49,13 @@ import JobCategories from "./pages/admin/JobCategories";
 import ChallengeCategories from "./pages/admin/ChallengeCategories";
 import OrganizerTypes from "./pages/admin/OrganizerTypes";
 import StartupStages from "./pages/admin/StartupStages";
-
+import InnovationProductsAdmin from "./pages/admin/InnovationProducts";
+import ServiceListingsAdmin from "./pages/admin/ServiceListings";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* PUBLIC ROUTE */}
         <Route path="/" element={<Login />} />
         <Route path="/register-publisher" element={<RegisterPublisher />} />
@@ -75,13 +81,16 @@ function App() {
           <Route path="event-categories" element={<EventCategories />} />
           <Route path="job-categories" element={<JobCategories />} />
           <Route path="funding-categories" element={<ChallengeCategories />} />
+          <Route
+            path="innovation-products"
+            element={<InnovationProductsAdmin />}
+          />
+          <Route path="service-listings" element={<ServiceListingsAdmin />} />
           <Route path="organizer-types" element={<OrganizerTypes />} />
           <Route path="startup-stages" element={<StartupStages />} />
           <Route path="users" element={<Users />} />
           <Route path="subscriptions" element={<Subscriptions />} />
         </Route>
-
-
 
         {/* PUBLISHER DASHBOARD (WITH SIDEBAR + TOPBAR) */}
         {/* <Route path="/dashboard/publisher" element={<MainLayout />}>
@@ -96,7 +105,6 @@ function App() {
           <Route path="workshops" element={<Workshops />} />
         </Route> */}
 
-
         <Route path="/publisher" element={<PublisherLayout />}>
           <Route path="dashboard" element={<PublisherDashboard />} />
           <Route path="profile" element={<Profile />} />
@@ -106,8 +114,22 @@ function App() {
           <Route path="investor-programs" element={<InvestorPrograms />} />
           <Route path="competitions" element={<Competitions />} />
           <Route path="workshops" element={<Workshops />} />
+          <Route path="innovation-products" element={<InnovationProducts />} />
+          <Route
+            path="innovation-products/add"
+            element={<AddInnovationProduct />}
+          />
+          <Route
+            path="innovation-products/edit/:id"
+            element={<EditInnovationProduct />}
+          />
+          <Route path="service-listings" element={<ServiceListings />} />
+          <Route path="service-listings/add" element={<AddServiceListing />} />
+          <Route
+            path="service-listings/edit/:id"
+            element={<EditServiceListing />}
+          />
         </Route>
-
       </Routes>
     </BrowserRouter>
   );
